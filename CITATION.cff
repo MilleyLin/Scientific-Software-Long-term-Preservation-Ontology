@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this Ontology, please cite it as below."
+authors:
+- family-names: "Li"
+  given-names: "Mei"
+title: "Scientific-Software-Long-term-Preservation-Ontology"
+version: 1.0.0
+doi: 10.5281/zenodo.1234
+date-released: 2026-03-17
+url: "https://github.com/MilleyLin/Scientific-Software-Long-term-Preservation-Ontology"
