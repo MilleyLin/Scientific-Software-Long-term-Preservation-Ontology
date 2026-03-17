@@ -1,0 +1,1372 @@
+@prefix : <http://example/ontologies/sslp#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix sd: <https://w3id.org/okn/o/sd#> .
+@prefix mod: <https://w3id.org/mod#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix cito: <http://purl.org/spar/cito/> .
+@prefix dcam: <http://purl.org/dc/dcam/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sslp: <http://example/ontologies/sslp/> .
+@prefix vann: <https://purl.org/vocab/vann/> .
+@prefix fabio: <http://purl.org/spar/fabio/> .
+@prefix frapo: <http://purl.org/cerif/frapo#> .
+@prefix premis: <http://www.loc.gov/premis/rdf/v3/> .
+@prefix schema: <https://schema.org/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ebucore: <http://www.ebu.ch/metadata/ontologies/ebucore/ebucore#> .
+@prefix schema1: <http://schema.org/> .
+@prefix codemeta: <https://codemeta.github.io/terms/> .
+@prefix datacite: <http://purl.org/spar/datacite/> .
+@prefix software: <http://ontosoft.org/software#> .
+@base <http://example/ontologies/sslp#> .
+
+<http://example/ontologies/sslp> rdf:type owl:Ontology ;
+                                  dc:creator "Mae" ;
+                                  dc:description "The ontology model is designed to provide a unified semantic framework for describing the core information elements involved in the long-term preservation of scientific software. Centered on scientific software, the model defines classes such as version, file, environment, dependency, preservation event, and related resource, systematically representing the structured knowledge throughout the software lifecycle. The model emphasizes both extensibility and interoperability, offering semantic support for the identification, version tracking, and long-term preservation of scientific software." ;
+                                  dc:title "Scientific Software Long-term Preservation Ontology" ;
+                                  dcterms:license "http://license.coscl.org.cn/MulanPSL2" ;
+                                  rdfs:comment "The ontology model is designed to provide a unified semantic framework for describing the core information elements involved in the long-term preservation of scientific software. Centered on scientific software, the model defines classes such as version, file, environment, dependency, preservation event, and related resource, systematically representing the structured knowledge throughout the software lifecycle. The model emphasizes both extensibility and interoperability, offering semantic support for the identification, version tracking, and long-term preservation of scientific software."@en ;
+                                  rdfs:label "Scientific Software Long-term Preservation Ontology" ;
+                                  owl:versionInfo "v1.0.0" ;
+                                  vann:preferredNamespaceUri "http://example/ontologies/sslp#" .
+
+#################################################################
+#    Annotation properties
+#################################################################
+
+###  http://purl.org/dc/elements/1.1/creator
+dc:creator rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/elements/1.1/description
+dc:description rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/elements/1.1/publisher
+dc:publisher rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/elements/1.1/title
+dc:title rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/bibliographicCitation
+dcterms:bibliographicCitation rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/created
+dcterms:created rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/issued
+dcterms:issued rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/license
+dcterms:license rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/source
+dcterms:source rdf:type owl:AnnotationProperty .
+
+
+###  http://schema.org/identifier
+schema1:identifier rdf:type owl:AnnotationProperty .
+
+
+###  http://www.w3.org/2002/07/owl#versionIRI
+owl:versionIRI rdf:type owl:AnnotationProperty .
+
+
+###  https://purl.org/vocab/vann/preferredNamespaceUri
+vann:preferredNamespaceUri rdf:type owl:AnnotationProperty .
+
+
+###  https://w3id.org/mod#status
+mod:status rdf:type owl:AnnotationProperty .
+
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://example/ontologies/sslp/hasFixityCheckEvent
+sslp:hasFixityCheckEvent rdf:type owl:ObjectProperty ;
+                         rdfs:subPropertyOf sslp:linkedEvent .
+
+
+###  http://example/ontologies/sslp/hasIngestEvent
+sslp:hasIngestEvent rdf:type owl:ObjectProperty ;
+                    rdfs:subPropertyOf sslp:linkedEvent .
+
+
+###  http://example/ontologies/sslp/hasSoftwareFile
+sslp:hasSoftwareFile rdf:type owl:ObjectProperty ;
+                     rdfs:subPropertyOf owl:topObjectProperty ;
+                     rdfs:domain software:SoftwareVersion ;
+                     rdfs:range sslp:SoftwareFile .
+
+
+###  http://example/ontologies/sslp/linkedEvent
+sslp:linkedEvent rdf:type owl:ObjectProperty ;
+                 rdfs:domain sslp:ScientificSoftware ,
+                             software:SoftwareVersion ;
+                 rdfs:range sslp:PreservationEvent .
+
+
+###  http://ontosoft.org/software#hasDependency
+software:hasDependency rdf:type owl:ObjectProperty ;
+                       rdfs:domain sslp:BuildInstruction ,
+                                   software:SoftwareVersion ;
+                       rdfs:range sslp:Dependency .
+
+
+###  http://purl.org/cerif/frapo#funds
+frapo:funds rdf:type owl:ObjectProperty ;
+            rdfs:domain sslp:ScientificSoftware ;
+            rdfs:range sd:FundingInformation .
+
+
+###  http://purl.org/dc/terms/contributor
+dcterms:contributor rdf:type owl:ObjectProperty ;
+                    rdfs:domain sslp:ScientificSoftware ;
+                    rdfs:range foaf:Agent .
+
+
+###  http://purl.org/dc/terms/hasVersion
+dcterms:hasVersion rdf:type owl:ObjectProperty ;
+                   owl:inverseOf dcterms:isVersionOf ;
+                   rdfs:domain sslp:ScientificSoftware ;
+                   rdfs:range software:SoftwareVersion .
+
+
+###  http://purl.org/dc/terms/isPartOf
+dcterms:isPartOf rdf:type owl:ObjectProperty ;
+                 rdfs:domain sslp:SoftwareFile ;
+                 rdfs:range software:SoftwareVersion .
+
+
+###  http://purl.org/dc/terms/isReplacedBy
+dcterms:isReplacedBy rdf:type owl:ObjectProperty ;
+                     owl:inverseOf dcterms:replaces ;
+                     rdfs:domain software:SoftwareVersion ;
+                     rdfs:range software:SoftwareVersion ;
+                     rdfs:label "is replaced by"@en ,
+                                "替代关系"@zh .
+
+
+###  http://purl.org/dc/terms/isVersionOf
+dcterms:isVersionOf rdf:type owl:ObjectProperty ;
+                    rdfs:domain software:SoftwareVersion ;
+                    rdfs:range sslp:ScientificSoftware .
+
+
+###  http://purl.org/dc/terms/publisher
+dcterms:publisher rdf:type owl:ObjectProperty ;
+                  rdfs:domain sslp:ScientificSoftware ,
+                              doap:Repository ;
+                  rdfs:range foaf:Agent .
+
+
+###  http://purl.org/dc/terms/replaces
+dcterms:replaces rdf:type owl:ObjectProperty ;
+                 rdfs:domain sslp:ScientificSoftware ;
+                 rdfs:range software:SoftwareVersion .
+
+
+###  http://purl.org/dc/terms/requires
+dcterms:requires rdf:type owl:ObjectProperty ;
+                 rdfs:domain software:SoftwareVersion ;
+                 rdfs:range sslp:Environment .
+
+
+###  http://purl.org/dc/terms/rights
+dcterms:rights rdf:type owl:ObjectProperty ;
+               rdfs:domain sslp:ScientificSoftware ,
+                           sslp:SoftwareFile ;
+               rdfs:range dcterms:RightsStatement .
+
+
+###  http://purl.org/dc/terms/source
+dcterms:source rdf:type owl:ObjectProperty ;
+               rdfs:domain sslp:ScientificSoftware ,
+                           schema:SoftwareSourceCode ;
+               rdfs:range doap:Repository .
+
+
+###  http://purl.org/spar/cito/citeAsRelated
+cito:citeAsRelated rdf:type owl:ObjectProperty ;
+                   rdfs:subPropertyOf cito:cites .
+
+
+###  http://purl.org/spar/cito/cites
+cito:cites rdf:type owl:ObjectProperty ;
+           rdfs:domain sslp:RelatedResource ;
+           rdfs:range sslp:ScientificSoftware .
+
+
+###  http://purl.org/spar/cito/citesAsAuthority
+cito:citesAsAuthority rdf:type owl:ObjectProperty ;
+                      rdfs:subPropertyOf cito:cites .
+
+
+###  http://purl.org/spar/cito/citesAsDataSource
+cito:citesAsDataSource rdf:type owl:ObjectProperty ;
+                       rdfs:subPropertyOf cito:cites .
+
+
+###  http://purl.org/spar/datacite/hasIdentifier
+datacite:hasIdentifier rdf:type owl:ObjectProperty ;
+                       rdfs:domain sslp:RelatedResource ,
+                                   sslp:ScientificSoftware ,
+                                   software:SoftwareVersion ,
+                                   foaf:Agent ,
+                                   schema:SoftwareSourceCode ;
+                       rdfs:range datacite:Identifier .
+
+
+###  http://schema.org/copyrightHolder
+schema1:copyrightHolder rdf:type owl:ObjectProperty ;
+                        rdfs:domain dcterms:RightsStatement ;
+                        rdfs:range foaf:Agent .
+
+
+###  http://schema.org/funder
+schema1:funder rdf:type owl:ObjectProperty ;
+               rdfs:domain sd:FundingInformation ;
+               rdfs:range foaf:Agent .
+
+
+###  http://schema.org/isRelatedTo
+schema1:isRelatedTo rdf:type owl:ObjectProperty ;
+                    rdfs:domain sslp:RelatedResource ;
+                    rdfs:range sslp:RelatedResource .
+
+
+###  http://schema.org/target
+schema1:target rdf:type owl:ObjectProperty ;
+               rdfs:domain sslp:PreservationEvent ;
+               rdfs:range software:SoftwareVersion .
+
+
+###  http://usefulinc.com/ns/doap#maintainer
+doap:maintainer rdf:type owl:ObjectProperty ;
+                rdfs:domain sslp:ScientificSoftware ;
+                rdfs:range foaf:Agent .
+
+
+###  http://www.ebu.ch/metadata/ontologies/ebucore/ebucore#hasRelatedResource
+ebucore:hasRelatedResource rdf:type owl:ObjectProperty ;
+                           rdfs:domain sslp:ScientificSoftware ;
+                           rdfs:range sslp:RelatedResource .
+
+
+###  http://www.w3.org/ns/prov#Influence
+prov:Influence rdf:type owl:ObjectProperty ;
+               rdfs:domain sslp:PreservationEvent ;
+               rdfs:range sslp:SoftwareFile ,
+                          software:SoftwareVersion .
+
+
+###  http://www.w3.org/ns/prov#used
+prov:used rdf:type owl:ObjectProperty ;
+          rdfs:subPropertyOf prov:wasInfluencedBy ;
+          rdfs:domain sslp:RelatedResource ;
+          rdfs:range sslp:ScientificSoftware .
+
+
+###  http://www.w3.org/ns/prov#wasAssociatedWith
+prov:wasAssociatedWith rdf:type owl:ObjectProperty ;
+                       rdfs:subPropertyOf prov:wasInfluencedBy ;
+                       rdfs:domain sslp:PreservationEvent ;
+                       rdfs:range foaf:Agent .
+
+
+###  http://www.w3.org/ns/prov#wasAttributedTo
+prov:wasAttributedTo rdf:type owl:ObjectProperty ;
+                     rdfs:subPropertyOf prov:wasInfluencedBy ;
+                     rdfs:domain sslp:RelatedResource ,
+                                 software:SoftwareVersion ,
+                                 schema:SoftwareSourceCode ;
+                     rdfs:range foaf:Agent .
+
+
+###  http://www.w3.org/ns/prov#wasDerivedFrom
+prov:wasDerivedFrom rdf:type owl:ObjectProperty ;
+                    rdfs:subPropertyOf prov:wasInfluencedBy ;
+                    rdfs:domain sslp:ScientificSoftware ,
+                                sslp:SoftwareFile ,
+                                schema:SoftwareSourceCode ;
+                    rdfs:range sslp:RelatedResource ,
+                               sslp:ScientificSoftware ,
+                               sslp:SoftwareFile ,
+                               schema:SoftwareSourceCode .
+
+
+###  http://www.w3.org/ns/prov#wasGeneratedBy
+prov:wasGeneratedBy rdf:type owl:ObjectProperty ;
+                    rdfs:subPropertyOf prov:wasInfluencedBy ;
+                    rdfs:domain sslp:SoftwareFile ;
+                    rdfs:range sslp:BuildInstruction ,
+                               sslp:PreservationEvent ,
+                               schema:SoftwareSourceCode .
+
+
+###  http://www.w3.org/ns/prov#wasInfluencedBy
+prov:wasInfluencedBy rdf:type owl:ObjectProperty .
+
+
+###  http://www.w3.org/ns/prov#wasRevisionOf
+prov:wasRevisionOf rdf:type owl:ObjectProperty ;
+                   rdfs:subPropertyOf prov:wasDerivedFrom ;
+                   rdfs:domain software:SoftwareVersion ;
+                   rdfs:range software:SoftwareVersion .
+
+
+###  https://codemeta.github.io/terms/buildInstructions
+codemeta:buildInstructions rdf:type owl:ObjectProperty ;
+                           rdfs:domain sslp:BuildInstruction ,
+                                       software:SoftwareVersion ,
+                                       schema:SoftwareSourceCode ;
+                           rdfs:range sslp:BuildInstruction .
+
+
+###  https://codemeta.github.io/terms/hasSourceCode
+codemeta:hasSourceCode rdf:type owl:ObjectProperty ;
+                       rdfs:subPropertyOf owl:topObjectProperty ;
+                       owl:inverseOf codemeta:isSourceOf ;
+                       rdfs:domain software:SoftwareVersion ;
+                       rdfs:range schema:SoftwareSourceCode .
+
+
+###  https://codemeta.github.io/terms/isSourceOf
+codemeta:isSourceOf rdf:type owl:ObjectProperty ;
+                    rdfs:domain schema:SoftwareSourceCode ;
+                    rdfs:range sslp:ScientificSoftware ,
+                               software:SoftwareVersion .
+
+
+###  https://schema.org/author
+schema:author rdf:type owl:ObjectProperty ;
+              rdfs:domain sslp:ScientificSoftware ;
+              rdfs:range foaf:Agent .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://example/ontologies/sslp/buildScript
+sslp:buildScript rdf:type owl:DatatypeProperty ;
+                 rdfs:subPropertyOf owl:topDataProperty ;
+                 rdfs:domain sslp:BuildInstruction ;
+                 rdfs:range xsd:string ;
+                 rdfs:label "构建脚本" .
+
+
+###  http://example/ontologies/sslp/buildSystem
+sslp:buildSystem rdf:type owl:DatatypeProperty ;
+                 rdfs:subPropertyOf owl:topDataProperty ;
+                 rdfs:domain sslp:BuildInstruction ;
+                 rdfs:range xsd:string ;
+                 rdfs:label "构建系统" .
+
+
+###  http://example/ontologies/sslp/checksum
+sslp:checksum rdf:type owl:DatatypeProperty ;
+              rdfs:subPropertyOf owl:topDataProperty ;
+              rdfs:domain sslp:SoftwareFile ;
+              rdfs:range xsd:string ;
+              rdfs:label "校验和" .
+
+
+###  http://example/ontologies/sslp/checksumAlgorithm
+sslp:checksumAlgorithm rdf:type owl:DatatypeProperty ;
+                       rdfs:subPropertyOf owl:topDataProperty ;
+                       rdfs:domain sslp:SoftwareFile ;
+                       rdfs:range xsd:string ;
+                       rdfs:label "校验算法" .
+
+
+###  http://example/ontologies/sslp/codeSnapshotURL
+sslp:codeSnapshotURL rdf:type owl:DatatypeProperty ;
+                     rdfs:subPropertyOf owl:topDataProperty ;
+                     rdfs:domain schema:SoftwareSourceCode ;
+                     rdfs:range xsd:anyURI ;
+                     rdfs:label "快照下载地址" .
+
+
+###  http://example/ontologies/sslp/commitHash
+sslp:commitHash rdf:type owl:DatatypeProperty ;
+                rdfs:subPropertyOf owl:topDataProperty ;
+                rdfs:domain schema:SoftwareSourceCode ;
+                rdfs:range xsd:string ;
+                rdfs:label "提交哈希值" .
+
+
+###  http://example/ontologies/sslp/containerImage
+sslp:containerImage rdf:type owl:DatatypeProperty ;
+                    rdfs:subPropertyOf owl:topDataProperty ;
+                    rdfs:domain sslp:Environment ;
+                    rdfs:range xsd:anyURI ,
+                               xsd:string ;
+                    rdfs:label "容器镜像" .
+
+
+###  http://example/ontologies/sslp/dependencyNote
+sslp:dependencyNote rdf:type owl:DatatypeProperty ;
+                    rdfs:subPropertyOf owl:topDataProperty ;
+                    rdfs:domain sslp:Dependency ;
+                    rdfs:range xsd:string ;
+                    rdfs:label "依赖说明" .
+
+
+###  http://example/ontologies/sslp/dependencyType
+sslp:dependencyType rdf:type owl:DatatypeProperty ;
+                    rdfs:subPropertyOf owl:topDataProperty ;
+                    rdfs:domain sslp:Dependency ;
+                    rdfs:range xsd:string ;
+                    rdfs:label "依赖类型" .
+
+
+###  http://example/ontologies/sslp/fileCategory
+sslp:fileCategory rdf:type owl:DatatypeProperty ;
+                  rdfs:subPropertyOf owl:topDataProperty ;
+                  rdfs:domain sslp:SoftwareFile ;
+                  rdfs:range xsd:string ;
+                  rdfs:label "文件分类" .
+
+
+###  http://example/ontologies/sslp/fixityVerifiedDate
+sslp:fixityVerifiedDate rdf:type owl:DatatypeProperty ;
+                        rdfs:subPropertyOf owl:topDataProperty ;
+                        rdfs:domain sslp:SoftwareFile ;
+                        rdfs:range xsd:dateTime ;
+                        rdfs:label "校验验证日期" .
+
+
+###  http://example/ontologies/sslp/functionalTag
+sslp:functionalTag rdf:type owl:DatatypeProperty ;
+                   rdfs:subPropertyOf owl:topDataProperty ;
+                   rdfs:domain sslp:ScientificSoftware ;
+                   rdfs:range xsd:string ;
+                   rdfs:label "功能标签" .
+
+
+###  http://example/ontologies/sslp/hardwareArchitecture
+sslp:hardwareArchitecture rdf:type owl:DatatypeProperty ;
+                          rdfs:subPropertyOf owl:topDataProperty ;
+                          rdfs:domain sslp:Environment ;
+                          rdfs:range xsd:string ;
+                          rdfs:label "硬件架构" .
+
+
+###  http://example/ontologies/sslp/linesOfCode
+sslp:linesOfCode rdf:type owl:DatatypeProperty ;
+                 rdfs:subPropertyOf owl:topDataProperty ;
+                 rdfs:domain schema:SoftwareSourceCode ;
+                 rdfs:range xsd:integer ;
+                 rdfs:label "代码行数" .
+
+
+###  http://example/ontologies/sslp/packageManager
+sslp:packageManager rdf:type owl:DatatypeProperty ;
+                    rdfs:subPropertyOf owl:topDataProperty ;
+                    rdfs:domain sslp:Dependency ;
+                    rdfs:range xsd:string ;
+                    rdfs:label "包管理器" .
+
+
+###  http://example/ontologies/sslp/preservationPolicy
+sslp:preservationPolicy rdf:type owl:DatatypeProperty ;
+                        rdfs:subPropertyOf owl:topDataProperty ;
+                        rdfs:domain doap:Repository ;
+                        rdfs:range xsd:string ;
+                        rdfs:label "保存策略" .
+
+
+###  http://example/ontologies/sslp/relatedLog
+sslp:relatedLog rdf:type owl:DatatypeProperty ;
+                rdfs:subPropertyOf owl:topDataProperty ;
+                rdfs:domain sslp:PreservationEvent ;
+                rdfs:range xsd:anyURI ;
+                rdfs:label "事件日志" .
+
+
+###  http://example/ontologies/sslp/security
+sslp:security rdf:type owl:DatatypeProperty .
+
+
+###  http://example/ontologies/sslp/securityClassification
+sslp:securityClassification rdf:type owl:DatatypeProperty ;
+                            rdfs:subPropertyOf sslp:security ;
+                            rdfs:domain software:SoftwareVersion ;
+                            rdfs:range xsd:string ;
+                            rdfs:label "安全分类" .
+
+
+###  http://example/ontologies/sslp/securityLevel
+sslp:securityLevel rdf:type owl:DatatypeProperty ;
+                   rdfs:subPropertyOf sslp:security ;
+                   rdfs:domain software:SoftwareVersion ;
+                   rdfs:range xsd:string ;
+                   rdfs:label "安全分级" .
+
+
+###  http://example/ontologies/sslp/storageLocation
+sslp:storageLocation rdf:type owl:DatatypeProperty ;
+                     rdfs:subPropertyOf owl:topDataProperty ;
+                     rdfs:domain sslp:SoftwareFile ;
+                     rdfs:range xsd:anyURI ,
+                                xsd:string ;
+                     rdfs:label "存储路径" .
+
+
+###  http://example/ontologies/sslp/versionConstraint
+sslp:versionConstraint rdf:type owl:DatatypeProperty ;
+                       rdfs:subPropertyOf owl:topDataProperty ;
+                       rdfs:domain sslp:Dependency ;
+                       rdfs:range xsd:string ;
+                       rdfs:label "版本约束规则" .
+
+
+###  http://example/ontologies/sslp/virtualization
+sslp:virtualization rdf:type owl:DatatypeProperty ;
+                    rdfs:subPropertyOf owl:topDataProperty ;
+                    rdfs:domain sslp:Environment ;
+                    rdfs:range xsd:string ;
+                    rdfs:label "虚拟化环境" .
+
+
+###  http://purl.org/dc/terms/accessRights
+dcterms:accessRights rdf:type owl:DatatypeProperty ;
+                     rdfs:domain dcterms:RightsStatement ,
+                                 doap:Repository ;
+                     rdfs:range xsd:string ;
+                     rdfs:label "访问权限" .
+
+
+###  http://purl.org/dc/terms/bibliographicCitation
+dcterms:bibliographicCitation rdf:type owl:DatatypeProperty ;
+                              rdfs:subPropertyOf owl:topDataProperty ;
+                              rdfs:domain sslp:ScientificSoftware ;
+                              rdfs:range xsd:string .
+
+
+###  http://purl.org/dc/terms/created
+dcterms:created rdf:type owl:DatatypeProperty ;
+                owl:equivalentProperty schema1:dateCreated ;
+                rdfs:subPropertyOf dcterms:date ;
+                rdfs:domain sslp:SoftwareFile ,
+                            schema:SoftwareSourceCode ;
+                rdfs:range xsd:dateTime .
+
+
+###  http://purl.org/dc/terms/date
+dcterms:date rdf:type owl:DatatypeProperty .
+
+
+###  http://purl.org/dc/terms/dateCopyrighted
+dcterms:dateCopyrighted rdf:type owl:DatatypeProperty ;
+                        rdfs:subPropertyOf dcterms:date ;
+                        rdfs:domain software:SoftwareVersion ;
+                        rdfs:range xsd:dateTime ;
+                        rdfs:label "版权生效日期" .
+
+
+###  http://purl.org/dc/terms/format
+dcterms:format rdf:type owl:DatatypeProperty ;
+               rdfs:subPropertyOf owl:topDataProperty ;
+               rdfs:domain sslp:SoftwareFile ,
+                           software:SoftwareVersion ;
+               rdfs:range xsd:string ;
+               rdfs:label "文件格式" .
+
+
+###  http://purl.org/dc/terms/issued
+dcterms:issued rdf:type owl:DatatypeProperty ;
+               rdfs:subPropertyOf dcterms:date ;
+               rdfs:domain sslp:RelatedResource ;
+               rdfs:range xsd:dateTime .
+
+
+###  http://purl.org/dc/terms/license
+dcterms:license rdf:type owl:DatatypeProperty ;
+                rdfs:domain sslp:ScientificSoftware ,
+                            software:SoftwareVersion ,
+                            dcterms:RightsStatement ;
+                rdfs:range xsd:anyURI .
+
+
+###  http://purl.org/dc/terms/modified
+dcterms:modified rdf:type owl:DatatypeProperty ;
+                 rdfs:subPropertyOf dcterms:date ;
+                 rdfs:domain sslp:SoftwareFile ;
+                 rdfs:range xsd:dateTime ;
+                 rdfs:label "修改时间" .
+
+
+###  http://purl.org/dc/terms/relation
+dcterms:relation rdf:type owl:DatatypeProperty ;
+                 rdfs:subPropertyOf owl:topDataProperty ;
+                 rdfs:domain sslp:RelatedResource ;
+                 rdfs:range xsd:string ;
+                 rdfs:comment "说明软件与资源之间的关系" .
+
+
+###  http://purl.org/dc/terms/title
+dcterms:title rdf:type owl:DatatypeProperty ;
+              rdfs:domain sslp:ScientificSoftware ,
+                          sslp:SoftwareFile ;
+              rdfs:range xsd:string ;
+              rdfs:comment "软件名称" ;
+              rdfs:label "软件名称" .
+
+
+###  http://purl.org/dc/terms/type
+dcterms:type rdf:type owl:DatatypeProperty ;
+             rdfs:subPropertyOf owl:topDataProperty ;
+             rdfs:domain sslp:RelatedResource ;
+             rdfs:range xsd:string ;
+             rdfs:label "资源类型" .
+
+
+###  http://purl.org/spar/datacite/agentIdentifier
+datacite:agentIdentifier rdf:type owl:DatatypeProperty ;
+                         rdfs:subPropertyOf datacite:identifier .
+
+
+###  http://purl.org/spar/datacite/identifier
+datacite:identifier rdf:type owl:DatatypeProperty ;
+                    rdfs:domain sslp:RelatedResource ,
+                                foaf:Agent ;
+                    rdfs:range xsd:string ;
+                    rdfs:comment "人类可读的唯一标识符" ;
+                    rdfs:label "资源标识符" .
+
+
+###  http://purl.org/spar/datacite/resourceIdentifier
+datacite:resourceIdentifier rdf:type owl:DatatypeProperty ;
+                            rdfs:subPropertyOf datacite:identifier .
+
+
+###  http://schema.org/affiliation
+schema1:affiliation rdf:type owl:DatatypeProperty ;
+                    rdfs:subPropertyOf owl:topDataProperty ;
+                    rdfs:domain foaf:Agent ;
+                    rdfs:range xsd:anyURI ,
+                               xsd:string ;
+                    rdfs:label "所属机构" .
+
+
+###  http://schema.org/alternateName
+schema1:alternateName rdf:type owl:DatatypeProperty ;
+                      rdfs:subPropertyOf owl:topDataProperty ;
+                      rdfs:domain sslp:ScientificSoftware ;
+                      rdfs:range xsd:string ;
+                      rdfs:label "别名" .
+
+
+###  http://schema.org/applicationCategory
+schema1:applicationCategory rdf:type owl:DatatypeProperty ;
+                            rdfs:subPropertyOf owl:topDataProperty ;
+                            rdfs:domain sslp:ScientificSoftware ;
+                            rdfs:range xsd:string ;
+                            rdfs:label "软件类别" .
+
+
+###  http://schema.org/audienceType
+schema1:audienceType rdf:type owl:DatatypeProperty ;
+                     rdfs:subPropertyOf owl:topDataProperty ;
+                     rdfs:domain sslp:ScientificSoftware ;
+                     rdfs:range xsd:anyURI ,
+                                xsd:string ;
+                     rdfs:label "目标人群" .
+
+
+###  http://schema.org/copyrightNotice
+schema1:copyrightNotice rdf:type owl:DatatypeProperty ;
+                        rdfs:subPropertyOf owl:topDataProperty ;
+                        rdfs:domain dcterms:RightsStatement ;
+                        rdfs:range xsd:string ;
+                        rdfs:label "版权声明" .
+
+
+###  http://schema.org/copyrightYear
+schema1:copyrightYear rdf:type owl:DatatypeProperty ;
+                      rdfs:subPropertyOf owl:topDataProperty ;
+                      rdfs:domain dcterms:RightsStatement ;
+                      rdfs:range xsd:dateTime ;
+                      rdfs:label "年份" .
+
+
+###  http://schema.org/creativeWorkStatus
+schema1:creativeWorkStatus rdf:type owl:DatatypeProperty ;
+                           rdfs:subPropertyOf owl:topDataProperty ;
+                           rdfs:domain sslp:ScientificSoftware ;
+                           rdfs:range xsd:string ;
+                           rdfs:label "软件状态" .
+
+
+###  http://schema.org/dateCreated
+schema1:dateCreated rdf:type owl:DatatypeProperty ;
+                    rdfs:subPropertyOf owl:topDataProperty ;
+                    rdfs:domain sslp:ScientificSoftware ,
+                                doap:Repository ;
+                    rdfs:range xsd:dateTime ;
+                    rdfs:label "创建时间" .
+
+
+###  http://schema.org/dateModified
+schema1:dateModified rdf:type owl:DatatypeProperty ;
+                     rdfs:subPropertyOf owl:topDataProperty ;
+                     rdfs:domain sslp:ScientificSoftware ;
+                     rdfs:range xsd:dateTime ;
+                     rdfs:label "最近更新时间" .
+
+
+###  http://schema.org/datePublished
+schema1:datePublished rdf:type owl:DatatypeProperty ;
+                      rdfs:subPropertyOf owl:topDataProperty ;
+                      rdfs:domain software:SoftwareVersion ;
+                      rdfs:range xsd:dateTime ;
+                      rdfs:label "发布日期" .
+
+
+###  http://schema.org/description
+schema1:description rdf:type owl:DatatypeProperty ;
+                    rdfs:subPropertyOf owl:topDataProperty ;
+                    rdfs:domain sslp:BuildInstruction ,
+                                sslp:RelatedResource ,
+                                sslp:ScientificSoftware ,
+                                sd:FundingInformation ;
+                    rdfs:range xsd:string ;
+                    rdfs:label "描述" .
+
+
+###  http://schema.org/encodingFormat
+schema1:encodingFormat rdf:type owl:DatatypeProperty ;
+                       rdfs:subPropertyOf owl:topDataProperty ;
+                       rdfs:domain sslp:SoftwareFile ,
+                                   schema:SoftwareSourceCode ;
+                       rdfs:range xsd:string ;
+                       rdfs:label "编码格式" .
+
+
+###  http://schema.org/endDate
+schema1:endDate rdf:type owl:DatatypeProperty ;
+                rdfs:subPropertyOf owl:topDataProperty ;
+                rdfs:domain sd:FundingInformation ;
+                rdfs:range xsd:dateTime ;
+                rdfs:label "资助结束时间" .
+
+
+###  http://schema.org/fileSize
+schema1:fileSize rdf:type owl:DatatypeProperty ;
+                 rdfs:subPropertyOf owl:topDataProperty ;
+                 rdfs:domain sslp:SoftwareFile ,
+                             software:SoftwareVersion ;
+                 rdfs:range xsd:string ;
+                 rdfs:label "文件大小" .
+
+
+###  http://schema.org/memoryRequirements
+schema1:memoryRequirements rdf:type owl:DatatypeProperty ;
+                           rdfs:subPropertyOf owl:topDataProperty ;
+                           rdfs:domain sslp:Environment ;
+                           rdfs:range xsd:string ;
+                           rdfs:label "memoryRequirement" .
+
+
+###  http://schema.org/name
+schema1:name rdf:type owl:DatatypeProperty ;
+             owl:equivalentProperty foaf:name ;
+             rdfs:subPropertyOf owl:topDataProperty ;
+             rdfs:domain sslp:Dependency ,
+                         sslp:RelatedResource ,
+                         software:SoftwareVersion ,
+                         sd:FundingInformation ;
+             rdfs:range xsd:string ;
+             rdfs:label "名称" .
+
+
+###  http://schema.org/operatingSystem
+schema1:operatingSystem rdf:type owl:DatatypeProperty ;
+                        rdfs:subPropertyOf owl:topDataProperty ;
+                        rdfs:domain sslp:Environment ;
+                        rdfs:range xsd:string ;
+                        rdfs:label "操作系统" .
+
+
+###  http://schema.org/processorRequirements
+schema1:processorRequirements rdf:type owl:DatatypeProperty ;
+                              rdfs:subPropertyOf owl:topDataProperty ;
+                              rdfs:domain sslp:Environment ;
+                              rdfs:range xsd:string ;
+                              rdfs:label "处理器" .
+
+
+###  http://schema.org/programmingLanguage
+schema1:programmingLanguage rdf:type owl:DatatypeProperty ;
+                            rdfs:subPropertyOf owl:topDataProperty ;
+                            rdfs:domain schema:SoftwareSourceCode ;
+                            rdfs:range xsd:string ;
+                            rdfs:label "编程语言" .
+
+
+###  http://schema.org/relatedLink
+schema1:relatedLink rdf:type owl:DatatypeProperty ;
+                    rdfs:subPropertyOf owl:topDataProperty ;
+                    rdfs:domain sslp:Dependency ;
+                    rdfs:range xsd:anyURI ;
+                    rdfs:label "依赖来源" .
+
+
+###  http://schema.org/releaseNotes
+schema1:releaseNotes rdf:type owl:DatatypeProperty ;
+                     rdfs:subPropertyOf owl:topDataProperty ;
+                     rdfs:domain software:SoftwareVersion ;
+                     rdfs:range xsd:string ;
+                     rdfs:label "发布说明" .
+
+
+###  http://schema.org/runtimePlatform
+schema1:runtimePlatform rdf:type owl:DatatypeProperty ;
+                        rdfs:subPropertyOf owl:topDataProperty ;
+                        rdfs:domain sslp:Environment ;
+                        rdfs:range xsd:string ;
+                        rdfs:label "运行工具" .
+
+
+###  http://schema.org/softwareRequirements
+schema1:softwareRequirements rdf:type owl:DatatypeProperty ;
+                             rdfs:subPropertyOf owl:topDataProperty ;
+                             rdfs:domain sslp:Dependency ;
+                             rdfs:range xsd:string ;
+                             rdfs:label "运行依赖" .
+
+
+###  http://schema.org/softwareVersion
+schema1:softwareVersion rdf:type owl:DatatypeProperty ;
+                        rdfs:subPropertyOf owl:topDataProperty ;
+                        rdfs:domain software:SoftwareVersion ;
+                        rdfs:range xsd:string ;
+                        rdfs:label "版本号" .
+
+
+###  http://schema.org/startDate
+schema1:startDate rdf:type owl:DatatypeProperty ;
+                  rdfs:subPropertyOf owl:topDataProperty ;
+                  rdfs:domain sd:FundingInformation ;
+                  rdfs:range xsd:dateTime ;
+                  rdfs:label "资助开始时间" .
+
+
+###  http://schema.org/url
+schema1:url rdf:type owl:DatatypeProperty ;
+            rdfs:subPropertyOf owl:topDataProperty ;
+            rdfs:domain sslp:RelatedResource ;
+            rdfs:range xsd:anyURI ;
+            rdfs:label "访问地址" .
+
+
+###  http://schema.org/version
+schema1:version rdf:type owl:DatatypeProperty ;
+                rdfs:subPropertyOf owl:topDataProperty ;
+                rdfs:domain sslp:Dependency ;
+                rdfs:range xsd:string ;
+                rdfs:label "依赖版本" .
+
+
+###  http://usefulinc.com/ns/doap#browse
+doap:browse rdf:type owl:DatatypeProperty ;
+            rdfs:subPropertyOf owl:topDataProperty ;
+            rdfs:domain doap:Repository ;
+            rdfs:range xsd:anyURI .
+
+
+###  http://usefulinc.com/ns/doap#homepage
+doap:homepage rdf:type owl:DatatypeProperty ;
+              owl:equivalentProperty foaf:homepage ;
+              rdfs:domain sslp:ScientificSoftware ;
+              rdfs:range xsd:anyURI .
+
+
+###  http://usefulinc.com/ns/doap#location
+doap:location rdf:type owl:DatatypeProperty ;
+              rdfs:domain doap:Repository ;
+              rdfs:range xsd:anyURI .
+
+
+###  http://www.loc.gov/premis/rdf/v3/eventDateTime
+premis:eventDateTime rdf:type owl:DatatypeProperty ;
+                     rdfs:subPropertyOf owl:topDataProperty ;
+                     rdfs:domain sslp:PreservationEvent ;
+                     rdfs:range xsd:dateTime .
+
+
+###  http://www.loc.gov/premis/rdf/v3/eventDetail
+premis:eventDetail rdf:type owl:DatatypeProperty ;
+                   rdfs:subPropertyOf owl:topDataProperty ;
+                   rdfs:domain sslp:PreservationEvent ;
+                   rdfs:range xsd:string .
+
+
+###  http://www.loc.gov/premis/rdf/v3/eventIdentifier
+premis:eventIdentifier rdf:type owl:DatatypeProperty ;
+                       rdfs:subPropertyOf datacite:identifier ;
+                       rdfs:domain sslp:PreservationEvent ;
+                       rdfs:range xsd:string .
+
+
+###  http://www.loc.gov/premis/rdf/v3/eventOutcome
+premis:eventOutcome rdf:type owl:DatatypeProperty ;
+                    rdfs:subPropertyOf owl:topDataProperty ;
+                    rdfs:domain sslp:PreservationEvent ;
+                    rdfs:range xsd:string .
+
+
+###  http://www.loc.gov/premis/rdf/v3/eventType
+premis:eventType rdf:type owl:DatatypeProperty ;
+                 rdfs:subPropertyOf owl:topDataProperty ;
+                 rdfs:domain sslp:PreservationEvent ;
+                 rdfs:range xsd:string .
+
+
+###  http://www.loc.gov/premis/rdf/v3/preservationLevel
+premis:preservationLevel rdf:type owl:DatatypeProperty ;
+                         rdfs:subPropertyOf owl:topDataProperty ;
+                         rdfs:domain sslp:ScientificSoftware ;
+                         rdfs:range xsd:string .
+
+
+###  http://www.w3.org/2002/07/owl#topDataProperty
+owl:topDataProperty rdfs:domain sslp:ScientificSoftware ,
+                                doap:Repository ;
+                    rdfs:range xsd:dateTime .
+
+
+###  http://www.w3.org/ns/dcat#keyword
+dcat:keyword rdf:type owl:DatatypeProperty ;
+             rdfs:domain sslp:ScientificSoftware ;
+             rdfs:range xsd:string ;
+             rdfs:comment "与软件主题、功能或研究领域相关的关键词" ;
+             rdfs:label "关键词" .
+
+
+###  http://www.w3.org/ns/dcat#theme
+dcat:theme rdf:type owl:DatatypeProperty ;
+           rdfs:domain sslp:ScientificSoftware ;
+           rdfs:range xsd:string ;
+           rdfs:comment "软件所属的研究或学科领域" ;
+           rdfs:label "学科领域" .
+
+
+###  http://xmlns.com/foaf/0.1/homepage
+foaf:homepage rdf:type owl:DatatypeProperty ;
+              rdfs:subPropertyOf owl:topDataProperty ;
+              rdfs:domain foaf:Agent ;
+              rdfs:range xsd:anyURI .
+
+
+###  http://xmlns.com/foaf/0.1/mbox
+foaf:mbox rdf:type owl:DatatypeProperty ;
+          rdfs:subPropertyOf owl:topDataProperty ;
+          rdfs:domain foaf:Agent ;
+          rdfs:range xsd:string .
+
+
+###  http://xmlns.com/foaf/0.1/name
+foaf:name rdf:type owl:DatatypeProperty ;
+          rdfs:subPropertyOf owl:topDataProperty ;
+          rdfs:domain foaf:Agent ;
+          rdfs:range xsd:string .
+
+
+###  http://xmlns.com/foaf/0.1/openid
+foaf:openid rdf:type owl:DatatypeProperty ;
+            rdfs:subPropertyOf owl:topDataProperty ;
+            rdfs:domain foaf:Agent ;
+            rdfs:range xsd:string .
+
+
+###  https://codemeta.github.io/terms/buildInstructions
+codemeta:buildInstructions rdf:type owl:DatatypeProperty ;
+                           rdfs:range xsd:anyURI .
+
+
+###  https://w3id.org/okn/o/sd#fundingGrant
+sd:fundingGrant rdf:type owl:DatatypeProperty ;
+                rdfs:domain sd:FundingInformation ;
+                rdfs:range xsd:string ;
+                rdfs:label "资助项目编号" .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://example/ontologies/sslp/BuildInstruction
+sslp:BuildInstruction rdf:type owl:Class ;
+                      rdfs:subClassOf sslp:SoftwareRequirements .
+
+
+###  http://example/ontologies/sslp/Dependency
+sslp:Dependency rdf:type owl:Class ;
+                rdfs:subClassOf sslp:SoftwareRequirements .
+
+
+###  http://example/ontologies/sslp/Environment
+sslp:Environment rdf:type owl:Class ;
+                 rdfs:subClassOf sslp:SoftwareRequirements .
+
+
+###  http://example/ontologies/sslp/PreservationEvent
+sslp:PreservationEvent rdf:type owl:Class ;
+                       rdfs:subClassOf premis:Event .
+
+
+###  http://example/ontologies/sslp/RelatedResource
+sslp:RelatedResource rdf:type owl:Class .
+
+
+###  http://example/ontologies/sslp/ScientificSoftware
+sslp:ScientificSoftware rdf:type owl:Class ;
+                        rdfs:subClassOf schema:SoftwareApplication ;
+                        rdfs:comment "Describe the core information of software as an integrated knowledge unit"@en ;
+                        rdfs:label "Scientific Software"@en ,
+                                   "科学软件"@zh .
+
+
+###  http://example/ontologies/sslp/SoftwareFile
+sslp:SoftwareFile rdf:type owl:Class ;
+                  rdfs:subClassOf premis:File .
+
+
+###  http://example/ontologies/sslp/SoftwareRequirements
+sslp:SoftwareRequirements rdf:type owl:Class .
+
+
+###  http://example/ontologies/sslp/TechResource
+sslp:TechResource rdf:type owl:Class .
+
+
+###  http://ontosoft.org/software#SoftwareVersion
+software:SoftwareVersion rdf:type owl:Class ;
+                         rdfs:comment "A version of a piece of software described by ontosoft"@en ;
+                         rdfs:label "Software Version"@en .
+
+
+###  http://purl.org/dc/terms/RightsStatement
+dcterms:RightsStatement rdf:type owl:Class .
+
+
+###  http://purl.org/spar/datacite/AgentIdentifier
+datacite:AgentIdentifier rdf:type owl:Class ;
+                         rdfs:subClassOf datacite:Identifier .
+
+
+###  http://purl.org/spar/datacite/Identifier
+datacite:Identifier rdf:type owl:Class .
+
+
+###  http://purl.org/spar/datacite/ResourceIdentifier
+datacite:ResourceIdentifier rdf:type owl:Class ;
+                            rdfs:subClassOf datacite:Identifier .
+
+
+###  http://purl.org/spar/fabio/Dataset
+fabio:Dataset rdf:type owl:Class ;
+              rdfs:subClassOf sslp:RelatedResource .
+
+
+###  http://purl.org/spar/fabio/JournalArticle
+fabio:JournalArticle rdf:type owl:Class ;
+                     rdfs:subClassOf sslp:RelatedResource .
+
+
+###  http://purl.org/spar/fabio/Newspaper
+fabio:Newspaper rdf:type owl:Class ;
+                rdfs:subClassOf sslp:RelatedResource .
+
+
+###  http://usefulinc.com/ns/doap#Repository
+doap:Repository rdf:type owl:Class .
+
+
+###  http://www.loc.gov/premis/rdf/v3/Event
+premis:Event rdf:type owl:Class .
+
+
+###  http://www.loc.gov/premis/rdf/v3/File
+premis:File rdf:type owl:Class .
+
+
+###  http://xmlns.com/foaf/0.1/Agent
+foaf:Agent rdf:type owl:Class .
+
+
+###  http://xmlns.com/foaf/0.1/Group
+foaf:Group rdf:type owl:Class ;
+           rdfs:subClassOf foaf:Agent .
+
+
+###  http://xmlns.com/foaf/0.1/Organization
+foaf:Organization rdf:type owl:Class ;
+                  rdfs:subClassOf foaf:Agent .
+
+
+###  http://xmlns.com/foaf/0.1/Person
+foaf:Person rdf:type owl:Class ;
+            rdfs:subClassOf foaf:Agent .
+
+
+###  https://schema.org/SoftwareApplication
+schema:SoftwareApplication rdf:type owl:Class .
+
+
+###  https://schema.org/SoftwareSourceCode
+schema:SoftwareSourceCode rdf:type owl:Class .
+
+
+###  https://w3id.org/okn/o/sd#FundingInformation
+sd:FundingInformation rdf:type owl:Class .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://example/ontologies/sslp/Artistic-2.0
+sslp:Artistic-2.0 rdf:type owl:NamedIndividual ,
+                           dcterms:RightsStatement ;
+                  dcterms:license "https://spdx.org/licenses/Artistic-2.0.html" .
+
+
+###  http://example/ontologies/sslp/CMAKE
+sslp:CMAKE rdf:type owl:NamedIndividual ,
+                    sslp:BuildInstruction ;
+           sslp:buildScript """mkdir build
+cd build
+cmake -G Ninja -DBUILD_UI_DEPS=OFF -DCMAKE_INSTALL_PREFIX=../bin ..
+ninja""" ;
+           schema1:description "To build the COPASI dependencies we recommend to use the cmake build system from the main directory." .
+
+
+###  http://example/ontologies/sslp/COPASI
+sslp:COPASI rdf:type owl:NamedIndividual ,
+                     sslp:ScientificSoftware ;
+            frapo:funds sslp:National_Institutes_of_Health ;
+            dcterms:contributor sslp:Frank_Bergmann ,
+                                sslp:Stefan_Hoops ;
+            dcterms:hasVersion sslp:COPASI_4.43 ,
+                               sslp:COPASI_4.45 ;
+            dcterms:rights sslp:Artistic-2.0 ;
+            schema:author sslp:Pedro_Mendes ;
+            sslp:functionalTag "Model Simulation, Parameter Optimization, Sensitivity Analysis" ;
+            dcterms:created "2004.10.11" ;
+            dcterms:license "https://spdx.org/licenses/Artistic-2.0.html"^^xsd:anyURI ;
+            dcterms:title "COPASI: Biochemical System Simulator"@en ;
+            schema1:alternateName "COmplex PAthway SImulator" ;
+            schema1:applicationCategory "Open Source Software" ;
+            schema1:audienceType "Researchers, Computational Biologists, Bioinformaticians" ;
+            schema1:creativeWorkStatus "Active" ;
+            schema1:dateModified "2025.4.22" ;
+            schema1:description "COPASI is an open source software for simulation and analysis of biochemical networks and their dynamics. It provides simulations using ODEs, SDEs, or Gillespie's stochastic simulation algorithm, with optional discrete events. COPASI provides several analyses, optimization, and parameter estimation." ;
+            schema1:programmingLanguage "C++" ;
+            doap:homepage "https://copasi.org/"^^xsd:anyURI ;
+            dcat:keyword "Dynamics,Reaction Networks,Optimization,Parameter Estimation,Simulation" ;
+            dcat:theme "Systems Biology" .
+
+
+###  http://example/ontologies/sslp/COPASI-Build-298
+sslp:COPASI-Build-298 rdf:type owl:NamedIndividual ,
+                               sslp:SoftwareFile ;
+                      dcterms:isPartOf sslp:COPASI_4.45 ;
+                      sslp:checksum "671365be24b602050deab692099c00e40f4f6ef7" ;
+                      sslp:checksumAlgorithm "SHA-1" ;
+                      sslp:fileCategory "安装包" ;
+                      sslp:storageLocation "https://github.com/copasi/COPASI/archive/refs/tags/Build-298.zip" ;
+                      dcterms:created "2025.3.28" ;
+                      dcterms:format ".zip" ;
+                      schema1:fileSize "27.7MB" .
+
+
+###  http://example/ontologies/sslp/COPASI_4.43
+sslp:COPASI_4.43 rdf:type owl:NamedIndividual .
+
+
+###  http://example/ontologies/sslp/COPASI_4.45
+sslp:COPASI_4.45 rdf:type owl:NamedIndividual ,
+                          software:SoftwareVersion ;
+                 dcterms:isVersionOf sslp:COPASI ;
+                 dcterms:source sslp:Zenodo ;
+                 dcterms:dateCopyrighted "2025.4.22" ;
+                 dcterms:format ".exe" ;
+                 dcterms:license "https://copasi.org/Download/License" ;
+                 schema1:datePublished "2025.4.22" ;
+                 schema1:fileSize "61.0MB" ;
+                 schema1:name "COPASI 4.45" ;
+                 schema1:releaseNotes """Added a new tool which attempts to convert ODEs into reactions.
+Added a menu entry which allows definition and subsequent execution of user defined tools.
+SBML Import added an option determining how to handle the import of initial values initial references.""" ;
+                 schema1:version "Version 4.45.298" .
+
+
+###  http://example/ontologies/sslp/COPASI_and_its_applications_in_biotechnology
+sslp:COPASI_and_its_applications_in_biotechnology rdf:type owl:NamedIndividual ,
+                                                           fabio:JournalArticle ;
+                                                  schema1:isRelatedTo sslp:COPASI ;
+                                                  dcterms:issued "2017.11.10" ;
+                                                  dcterms:relation "介绍" ;
+                                                  dcterms:type "期刊论文" ;
+                                                  datacite:resourceIdentifier "https://doi.org/10.1016/j.jbiotec.2017.06.1200"^^xsd:anyURI ;
+                                                  schema1:name "COPASI and its applications in biotechnology" ;
+                                                  schema1:url "https://www.sciencedirect.com/science/article/pii/S0168165617314967?via%3Dihub" .
+
+
+###  http://example/ontologies/sslp/EXPAT
+sslp:EXPAT rdf:type owl:NamedIndividual ,
+                    sslp:Dependency ;
+           sslp:dependencyType "XML解析器" ;
+           schema1:version "2.1.0" ;
+           doap:location "https://libexpat.github.io/" .
+
+
+###  http://example/ontologies/sslp/Frank_Bergmann
+sslp:Frank_Bergmann rdf:type owl:NamedIndividual ,
+                             foaf:Person .
+
+
+###  http://example/ontologies/sslp/Github
+sslp:Github rdf:type owl:NamedIndividual ,
+                     doap:Repository .
+
+
+###  http://example/ontologies/sslp/LibSBML
+sslp:LibSBML rdf:type owl:NamedIndividual ,
+                      sslp:Dependency ;
+             sslp:dependencyType "编程库" ;
+             schema1:version "5.18.0" ;
+             doap:location "https://zenodo.org/records/2645216" .
+
+
+###  http://example/ontologies/sslp/Linux_32-bit
+sslp:Linux_32-bit rdf:type owl:NamedIndividual ,
+                           sslp:Environment .
+
+
+###  http://example/ontologies/sslp/Linux_64-bit
+sslp:Linux_64-bit rdf:type owl:NamedIndividual ,
+                           sslp:Environment .
+
+
+###  http://example/ontologies/sslp/MacOS_ARM
+sslp:MacOS_ARM rdf:type owl:NamedIndividual ,
+                        sslp:Environment .
+
+
+###  http://example/ontologies/sslp/MacOS_Intel
+sslp:MacOS_Intel rdf:type owl:NamedIndividual ,
+                          sslp:Environment .
+
+
+###  http://example/ontologies/sslp/National_Institutes_of_Health
+sslp:National_Institutes_of_Health rdf:type owl:NamedIndividual ,
+                                            sd:FundingInformation .
+
+
+###  http://example/ontologies/sslp/Pedro_Mendes
+sslp:Pedro_Mendes rdf:type owl:NamedIndividual ,
+                           foaf:Person .
+
+
+###  http://example/ontologies/sslp/Qt
+sslp:Qt rdf:type owl:NamedIndividual ,
+                 sslp:Dependency ;
+        sslp:dependencyNote "用于COPASI图形界面显示和用户交互" ;
+        sslp:dependencyType "UI依赖" ;
+        schema1:version 5 ;
+        doap:location "https://qwt.sourceforge.io/" .
+
+
+###  http://example/ontologies/sslp/Stefan_Hoops
+sslp:Stefan_Hoops rdf:type owl:NamedIndividual ,
+                           foaf:Person ;
+                  datacite:agentIdentifier "https://orcid.org/0000-0001-5553-4702"^^xsd:anyURI ;
+                  schema1:affiliation "University of Virginia" .
+
+
+###  http://example/ontologies/sslp/Version_4.45
+sslp:Version_4.45 rdf:type owl:NamedIndividual ,
+                           schema:SoftwareSourceCode ;
+                  sslp:codeSnapshotURL "https://github.com/copasi/COPASI/tree/release/Version-4.45" ;
+                  sslp:commitHash "d1ad0fd8b4f2246639b37c75c8e320c525426d7a" ;
+                  dcterms:created "2025.4.28" .
+
+
+###  http://example/ontologies/sslp/Windows_32-bit
+sslp:Windows_32-bit rdf:type owl:NamedIndividual ,
+                             sslp:Environment .
+
+
+###  http://example/ontologies/sslp/Windows_64-bit
+sslp:Windows_64-bit rdf:type owl:NamedIndividual ,
+                             sslp:Environment .
+
+
+###  http://example/ontologies/sslp/Zenodo
+sslp:Zenodo rdf:type owl:NamedIndividual ,
+                     doap:Repository ;
+            dcterms:accessRights "公开访问" ;
+            doap:location "https://zenodo.org/records/15264867"^^xsd:anyURI .
+
+
+###  http://example/ontologies/sslp/j.jes.2025.03.025
+sslp:j.jes.2025.03.025 rdf:type owl:NamedIndividual ,
+                                fabio:JournalArticle ;
+                       dcterms:title "Direct UV photolysis of cloperastine in aqueous solution: Kinetic model and degradation pathway"^^xsd:anyURI ;
+                       datacite:resourceIdentifier "https://doi.org/10.1016/j.jes.2025.03.025"^^xsd:anyURI .
+
+
+#################################################################
+#    Annotations
+#################################################################
+
+dcterms:bibliographicCitation rdfs:label "引用建议" .
+
+
+dcterms:created rdfs:label "创建日期" .
+
+
+dcterms:issued rdfs:label "出版时间" .
+
+
+dcterms:license rdfs:label "许可证" .
+
+
+codemeta:buildInstructions rdfs:comment "指向构建脚本文件" ;
+                           rdfs:label "构建说明" .
+
+
+#################################################################
+#    General axioms
+#################################################################
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( foaf:Group
+                foaf:Organization
+                foaf:Person
+              )
+] .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi
